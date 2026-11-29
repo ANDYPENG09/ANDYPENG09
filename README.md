@@ -15,9 +15,14 @@ This portfolio brings together scientific software, data-driven experimental opt
 
 ## 🔁 AI4M/S Research Workflow
 
-1. **Form a hypothesis.** Use the literature to predict how a change in synthesis will affect a measurable material property. [RAG + BO demo](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md)
-2. **Measure the effect.** For nitrogen-modified carbons, compare surface nitrogen content and the relative areas of fitted N 1s peaks across samples. [XPS workbench](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/tree/main/xps)
-3. **Choose the next experiment.** Check model predictions against earlier batches, then weigh the expected gains and uncertainty of experiments proposed by Bayesian optimization. [Retrospective IrOₓ case study](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/examples/irox_screening/README.md)
+```mermaid
+flowchart TD
+    H["Hypothesis from literature"] --> E["Synthesize and measure"]
+    E -->|Bayesian optimization| P["Select the next experiment"]
+    P -->|Test new conditions| E
+```
+
+[RAG + BO demo](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md) · [XPS surface nitrogen and N 1s peak fractions](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/tree/main/xps) · [Retrospective IrOₓ case study](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/examples/irox_screening/README.md)
 
 ---
 
