@@ -17,12 +17,33 @@ This portfolio brings together scientific software, data-driven experimental opt
 
 ```mermaid
 flowchart TD
-    H["Hypothesis from literature"] --> E["Synthesize and measure"]
-    E -->|Bayesian optimization| P["Select the next experiment"]
-    P -->|Test new conditions| E
+    H["`**Propose a mechanism**
+Zotero + AnythingLLM
+What should change?`"]
+    S["`**Design and synthesize**
+DoE with matched controls`"]
+    X["`**Which features changed?**
+XPS · BET · XRD · TEM`"]
+    A["`**Did performance change?**
+CV/LSV or mixed-gas tests`"]
+    V["`**Test on held-out batches**
+Match sample IDs
+Ridge vs. Gaussian process`"]
+    P["`**Select the next run**
+Bayesian optimization
+Weigh gain and uncertainty`"]
+    H --> S
+    S --> X
+    S --> A
+    X --> V
+    A --> V
+    V --> P
+    P -.->|Test in lab| S
 ```
 
-[RAG + BO demo](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md) · [XPS surface nitrogen and N 1s peak fractions](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/tree/main/xps) · [Retrospective IrOₓ case study](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/examples/irox_screening/README.md)
+For nitrogen-modified carbon, I compare surface nitrogen content across treatments and check whether differences in N 1s peak fractions persist under alternative fits.
+
+[RAG + BO demo via MCP](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md) · [XPS N 1s workbench](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/tree/main/xps) · [Retrospective IrOₓ case study](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/examples/irox_screening/README.md)
 
 ---
 
