@@ -39,6 +39,13 @@ Weigh gain and uncertainty`"]
     A --> V
     V --> P
     P -.->|Test in lab| S
+
+    style H fill:#C7DFFF,stroke:#346899,stroke-width:2px,color:#162C49
+    style S fill:#FFE3A1,stroke:#936309,stroke-width:2px,color:#3F2C0A
+    style X fill:#C4EAC2,stroke:#417642,stroke-width:2px,color:#1D3924
+    style A fill:#E3D3FF,stroke:#7956A5,stroke-width:2px,color:#36244F
+    style V fill:#AEE5E2,stroke:#23756F,stroke-width:2px,color:#123C3B
+    style P fill:#FFCBCD,stroke:#A34C5C,stroke-width:2px,color:#49232D
 ```
 
 For nitrogen-modified carbon, I compare surface nitrogen content across treatments and check whether differences in N 1s peak fractions persist under alternative fits.
