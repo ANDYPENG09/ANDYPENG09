@@ -74,7 +74,7 @@ flowchart TD
 | Mechanistic research | Literature-informed physicochemical hypotheses; catalysis, polymer chemistry and functional membranes; theory-to-experiment validation |
 | Materials RAG | Hosted ima retrieval / local PDF and WebDAV retrieval — [prototype, PR #2](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/pull/2) |
 | Characterization | [Electrochemistry Analyzer](https://github.com/ANDYPENG09/PEMFC-Electrocatalyst-Activity-Analyzer) · [XRD Toolkit](https://github.com/ANDYPENG09/xrd-toolkit) |
-| XPS surface chemistry | Experimental N 1s peak deconvolution experience; [chemical-state descriptor template](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/blob/main/data/templates/xps_n1s_components.csv); automated fitting and verified sample linkage not implemented |
+| XPS surface chemistry | [Offline N 1s workbench](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/tree/main/xps) for total surface nitrogen, candidate component fractions, and fit overlays; experimental peak-deconvolution workflow |
 | Literature-derived first-principles knowledge | [Carbon research roadmap](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/blob/main/docs/first-principles.md) · model-specific binding energies, charge transfer and electronic structure as traceable priors; no independent DFT results claimed |
 | TEM / HRTEM | [TNLA v0.1](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/tree/main/research_tools/tem) · lattice spacing, particle sizing, geometric dispersion |
 | BET / porosimetry | [Porous Carbon Engineering](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering) · BET and PSD prototypes, provenance checks, matched-step anomaly diagnostics and optional molecular descriptors |
@@ -82,7 +82,7 @@ flowchart TD
 | AI-driven optimization | [Bayesian Optimization](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst) · Ridge / Gaussian process validation · uncertainty-aware experiment planning |
 | Research Copilot | Evidence and model-report integration prototype; automated orchestration and prospective validation planned |
 
-**Status:** existing scientific tools, retrospective IrOx model validation, and a synthetic RAG + BO integration demonstration using a cloud-hosted research environment and Python tools via MCP. The porous carbon repository includes BET/PSD analysis, data-quality and molecular-descriptor prototypes, an XPS chemical-state metadata template, and a literature-informed first-principles roadmap with a support–catalyst–electrode data model. Verified experimental linkage, predictive modeling and prospective closed-loop validation remain development goals.
+**Status:** existing scientific tools, retrospective IrOx model validation, and a synthetic RAG + BO integration demonstration using a cloud-hosted research environment and Python tools via MCP. The porous carbon repository includes BET/PSD analysis, data-quality and molecular-descriptor prototypes, an offline XPS N 1s viewer, a chemical-state metadata template, and a literature-informed first-principles roadmap with a support–catalyst–electrode data model. Verified experimental linkage, predictive modeling and prospective closed-loop validation remain development goals.
 
 → [Architecture, methods and IrOx case study](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst)
 
