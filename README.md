@@ -1,19 +1,27 @@
 # Y. Peng
 
-**Mechanism-driven Materials R&D | AI for Materials & Science (AI4M/S) | Scientific Computing & Automation**
+[中文介绍](#中文介绍)
 
-Materials Science · Electrocatalysis · Electrochemistry · Functional Membranes  
-Materials Informatics · Scientific Software · DoE · Bayesian Optimization · Research Agents
+I develop electrocatalysts for PEM fuel cells and water electrolysis, and I have worked on membranes for gas separation. My software starts with questions I run into in the lab. Can two catalyst measurements be compared fairly? Which experiment is worth running next?
 
-I am an industrial materials R&D engineer with hands-on experience in **electrocatalysts, functional membranes, materials characterization, electrochemical evaluation, experimental design, and process scale-up**.
+## Featured demos
 
-My current focus is **AI for Materials (AI4M) and AI for Science (AI4S)**: connecting domain expertise, experimental data, scientific computing, and AI-assisted workflows to accelerate materials discovery and development.
+### Electrochemistry workbench
 
-This portfolio brings together scientific software, data-driven experimental optimization, research agents, and practical engineering tools. Many projects originate from real materials R&D problems. I am building toward reproducible, evidence-grounded, closed-loop research workflows that connect computational recommendations with experimental validation.
+Load the example cyclic voltammogram (CV) and change the baseline or integration limits. You can see how the hydrogen-desorption charge affects the calculated electrochemically active surface area (ECSA). For oxygen reduction, the workbench also handles nitrogen-background correction, mass activity and multi-sample comparisons. It runs locally in a browser. [Open the workbench](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/) · [Calculation methods](https://github.com/ANDYPENG09/PEMFC-Electrocatalyst-Activity-Analyzer/blob/main/docs/methods-and-exports.md)
 
----
+### Scientific literature and experiment planning
 
-## 🔁 AI4M/S Research Workflow
+My cloud research assistant uses AnythingLLM to retrieve papers and their test conditions. A separate Python Bayesian optimizer connects through MCP. In the recorded demo it uses **9 synthetic observations to recommend 3 candidate experiments**. I use the papers to interpret the candidates and experimental checks to evaluate them. [Walk through the demo](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md) · [Code and model](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst) · [IrOₓ batch-validation case](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/examples/irox_screening/README.md)
+
+<details>
+<summary>Analysis and model details</summary>
+
+The electrochemistry tools include multi-speed Koutecký–Levich fitting and Autolab `.paax` data handling. The experiment planner uses a Matérn 5/2 Gaussian process and supports expected improvement, probability of improvement and upper confidence bound, with constraints and uncertainty estimates.
+
+</details>
+
+## Research workflow
 
 ```mermaid
 flowchart TD
@@ -48,202 +56,56 @@ Weigh gain and uncertainty`"]
     style P fill:#FFCBCD,stroke:#A34C5C,stroke-width:2px,color:#49232D
 ```
 
-For nitrogen-modified carbon, I compare surface nitrogen content across treatments and check whether differences in N 1s peak fractions persist under alternative fits.
+For example, before relating nitrogen treatment to catalyst activity, I check the carbon support’s surface nitrogen content, compare the fitted N 1s components, and trace the measurements back to the same sample. [XPS workbench](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/tree/main/xps) · [Research cases](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/blob/main/docs/research-cases.md)
 
-[RAG + BO demo via MCP](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md) · [XPS N 1s workbench](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/tree/main/xps) · [Retrospective IrOₓ case study](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/examples/irox_screening/README.md)
+## More work
 
----
-
-## 🧭 Applications & Quality Tools
-
-### Membrane & Gas Separation Support
-
-A bilingual, offline workbench for mixed-gas membrane tests: humid and sweep-gas conditions, GC composition, apparent permeance, separation factors, and structured technical-support reports. Demonstration records are synthetic.
-
-→ [Open the workbench](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/membrane-gas-support/) · [Source and methods](https://github.com/ANDYPENG09/membrane-gas-separation-support)
-
-### Technical Support & Quality Workbench
-
-An offline, bilingual prototype for reviewing catalyst test results, checking test conditions and user-defined specifications, documenting troubleshooting hypotheses, and preparing a traceable report. The demonstration uses synthetic scenarios and an anonymized electrochemistry example.
-
-→ [Open the workbench](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/technical-support/) · [Source and documentation](https://github.com/ANDYPENG09/PEMFC-Electrocatalyst-Activity-Analyzer/tree/main/technical-support)
-
----
-
-## 🔬 Featured AI4M/S & Scientific Computing Projects
-
-### 01 · Bayesian Optimization for Electrocatalyst R&D
-
-**Closed-loop experimental optimization for catalyst development**
-
-A Gaussian-process-based workflow for recommending the next experiment from existing catalyst datasets.
-
-**Methods**
-- Gaussian Process surrogate modeling
-- Matérn 5/2 + ARD kernel
-- EI / PI / UCB acquisition functions
-- Constraints on stability, cost, particle size, etc.
-- Batch experiment recommendation
-- Multi-objective optimization
-- Uncertainty reporting and experiment traceability
-
-**Example applications**
-- PtCo L1₀ ordering optimization
-- IrOx OER catalyst optimization
-- synthesis–structure–activity exploration
-
-→ [bayesian-optimization-electrocatalyst](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst) · [RAG + MCP + BO demonstration](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md)
-
----
-
-### 02 · Porous Carbon Engineering (AI4M/S)
-
-**Mechanism-driven carbon surface chemistry, pore engineering and physics-informed materials informatics**
-
-The standalone repository includes Python BET and PSD workflows, measurement identity gates, matched-step anomaly diagnostics, activity unit checks, and optional RDKit precursor descriptors. Public examples are synthetic.
-
-| Workstream | Scope |
+| Area | What you can explore |
 | --- | --- |
-| CO₂ etching and pore development | BET and standardized PSD analysis prototypes; verified process–structure linkage pending. |
-| Nitrogen surface chemistry | RDKit precursor descriptors, XPS N 1s chemical-state metadata and experimental characterization; verified data linkage pending. |
-| Literature-informed first-principles knowledge | Published DFT as a model-specific mechanistic prior; independent calculations optional; no computed Pt–support binding energy results claimed. |
-| Scientific data quality | Mapping confidence, provenance gates and scaling diagnostics; candidate mappings are excluded from supervised training. |
-| Catalyst particle TEM | Planned particle-size and dispersion measurements linked to the support and catalyst batch. |
-| Electrochemical tests | Planned ECSA and ORR measurements linked to catalyst batches and electrode preparation. |
+| Membrane applications | Check test conditions and GC composition, then compare permeance and separation factor in a synthetic mixed-gas case. [Workbench](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/membrane-gas-support/) · [Methods](https://github.com/ANDYPENG09/membrane-gas-separation-support) |
+| Technical support | Review test conditions and specifications, record possible causes and produce a traceable report. [Quality workbench](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/technical-support/) |
+| Carbon supports | Recalculate BET area, review pore-size distributions and inspect fitted XPS spectra. [Porous carbon project](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering) |
+| Diffraction | Convert XRD files, estimate crystallite size and evaluate PtCo L1₀ ordering. [Toolkit](https://andypeng09.github.io/xrd-toolkit/) · [Size analysis](https://github.com/ANDYPENG09/XRD-Scherrer) · [Ordering analysis](https://github.com/ANDYPENG09/XRD-PtCoOrdering) |
+| Literature and research tools | Search electrocatalysis literature, develop a testable catalyst hypothesis and organize sources. [Search](https://github.com/ANDYPENG09/catalyst-search-skill) · [Design](https://github.com/ANDYPENG09/catalyst-design-skill) · [Zotero sync](https://github.com/ANDYPENG09/zotero-ima-sync) |
 
-The workstreams preserve measurement provenance, distinguish candidate matches from confirmed identities, and aim to connect processing, pore structure, particles and performance without leaking proprietary data. [Research cases and limitations](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/blob/main/docs/research-cases.md).
+<details>
+<summary>Other engineering projects</summary>
 
-→ [Porous Carbon Engineering · code, tests and roadmap](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering)
+[Hermes cache analytics](https://github.com/ANDYPENG09/hermes-cache-hit-rate) · [Dashboard theme](https://github.com/ANDYPENG09/hermes-gpt-light-theme) · [Concurrent sessions](https://github.com/ANDYPENG09/hermes-multi-task-concurrency-solution) · [API compatibility bridge](https://github.com/ANDYPENG09/opencode-responses-bridge-skill)
 
----
-
-### 03 · PEMFC Electrocatalyst Activity Analyzer
-
-**Offline electrochemical analysis for PEMFC catalyst evaluation**
-
-A browser-based tool for calculating:
-
-- ECSA from H-upd
-- ORR mass activity
-- ORR specific activity
-- N₂ background correction
-- kinetic current using the Koutecký–Levich equation
-
-Also includes utilities for processing **Autolab `.paax`** and **Origin `.opju`** data.
-
-The goal is to make routine catalyst evaluation more reproducible and reduce repetitive manual processing.
-
-→ [PEMFC-Electrocatalyst-Activity-Analyzer](https://github.com/ANDYPENG09/PEMFC-Electrocatalyst-Activity-Analyzer)
+</details>
 
 ---
 
-### 04 · PtCo L1₀ XRD Ordering Analysis
+## 中文介绍
 
-**XRD analysis for PtCo intermetallic ordering**
+我做电催化剂和功能膜研发，研究过燃料电池的铂基催化剂、电解水的铱基催化剂，也做过气体分离膜。这里的个人工具主要回答两个实验问题。**已有样品能不能直接比较？下一轮实验优先做哪一组？**
 
-Offline tool for estimating PtCo L1₀ chemical ordering from characteristic XRD reflections.
+### 用电化学工作台从一条曲线算出活性面积
 
-Methods include:
+打开内置 CV 示例，移动积分边界或调整基线，可以看到氢脱附电荷和铂的电化学活性面积（ECSA）随之变化。做氧还原反应（ORR）对比时，还可以扣除氮气背景、核对铂载量，再比较样品的质量活性。计算在浏览器本地完成。 [打开工作台](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/) · [查看计算方法](https://github.com/ANDYPENG09/PEMFC-Electrocatalyst-Activity-Analyzer/blob/main/docs/methods-and-exports.md)
 
-- SNIP background subtraction
-- Gaussian peak fitting
-- Levenberg–Marquardt optimization
-- overlapping peak deconvolution
-- characteristic superlattice/fundamental peak analysis
+### 用云端科研助手核对文献、选择下一轮实验
 
-Developed from practical PtCo catalyst characterization work and currently focused on PtCo/Pt-based catalyst systems.
+我用 AnythingLLM 搭了个人文献知识库。比如比较两种 IrO₂ 催化剂，可以先查论文里的电解液、参比电极和测试电流密度，再回到引文核对。另一个 Python 工具通过 MCP 调用贝叶斯优化器。公开演示中，**9 条合成观测生成了 3 个待验证实验**。论文用于解释推荐结果，候选方案还要回到实验中检验。 [看演示截图和过程](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md) · [查看模型与代码](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst) · [IrOₓ 按合成批次验证的案例](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/examples/irox_screening/README.md)
 
-→ [XRD-PtCoOrdering](https://github.com/ANDYPENG09/XRD-PtCoOrdering)
+<details>
+<summary>测试与建模方法</summary>
 
----
+电化学工具可处理 Autolab `.paax` 数据，也支持多转速 Koutecký–Levich 拟合。实验规划器采用 Matérn 5/2 高斯过程，可以结合候选方案的预期改善、约束和不确定性选下一组实验。
 
-### 05 · XRD Crystallite Size Analysis
+</details>
 
-Tools for estimating catalyst crystallite size using:
+### 我怎样把工具用回研发
 
-- Scherrer analysis
-- Williamson–Hall analysis
-- integral-breadth approaches
-- Pt / PtCo-specific diffraction workflows
+我通常先从文献提出假设，设计有对照的实验，再用表征和性能测试分别回答“结构变了吗”和“性能也变了吗”。例如碳载体做了氮改性，我会同时看表面氮含量和 N 1s 分峰比例，核对样品批次，再讨论它与催化活性的关系。做模型验证时，我把同一合成批次放在一起，避免把同批重复测试当成独立新样品。 [研究流程图](#research-workflow) · [XPS 分峰查看工具](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/tree/main/xps)
 
-→ [XRD-Scherrer](https://github.com/ANDYPENG09/XRD-Scherrer)
+### 其他项目
 
----
-
-## 🧪 Catalyst Research Tools
-
-| Project | Purpose |
-|---|---|
-| **XRD File Converter** | Convert diffraction files from Rigaku, Bruker, Jade/MDI and generic text formats |
-| **Catalyst Search Skill** | Structured literature search for catalysis and electrocatalysis |
-| **Catalyst Design Skill** | Literature-grounded catalyst design workflow for HER / OER / ORR / PEMWE |
-| **XRD Toolkit** | Collection and integration point for diffraction-analysis tools |
-
----
-
-## 🎯 Research Interests
-
-- AI for Materials & AI for Science (AI4M/S)
-- Materials informatics and scientific data workflows
-- Scientific software, research agents and reproducible research automation
-- Experimental design, active learning and closed-loop materials development
-- Porous carbon engineering, gas adsorption and CO₂ activation
-- Functional membranes and materials characterization
-- Electrocatalyst synthesis and scale-up
-- PEM fuel-cell catalysts
-- PEM water-electrolysis catalysts
-- Pt and Pt-alloy ORR catalysts
-- Ir-based OER catalysts
-- synthesis–structure–activity relationships
-- catalyst benchmarking and measurement uncertainty
-- Design of Experiments
-- Bayesian optimization and active learning
-- data-driven experimental planning
-
----
-
-## 🤖 Research AI & Automation
-
-I also build small tools and integrations to improve scientific and technical workflows.
-
-### AI Skills
-
-- **catalyst-search-skill** — Literature retrieval and structured evidence synthesis for catalysis research.
-- **catalyst-design-skill** — Traceable catalyst-design reasoning with literature sources, confidence levels, and validation paths.
-- **opencode-responses-bridge-skill** — Local compatibility bridge between Chat Completions and Responses-style APIs.
-
-### Scientific Productivity
-
-- Zotero integrations
-- literature/RAG workflows
-- Hermes Agent extensions
-- research automation utilities
-
-These projects complement my experimental materials background and support the same objective: **reducing repetitive work, making scientific reasoning traceable, and shortening the path from a research question to a testable result.**
-
----
-
-## 🛠 Selected Engineering Projects
-
-| Project | Description |
-|---|---|
-| **hermes-cache-hit-rate** | Token-cache analytics for Hermes Agent |
-| **hermes-gpt-light-theme** | Lightweight dashboard/interface customization |
-| **zotero-ima-sync** | Zotero-to-knowledge-base literature synchronization |
-| **hermes-multi-task-concurrency-solution** | Diagnosis and workaround for concurrent-session failures |
-
----
-
-## About
-
-My foundation is **industrial materials R&D**, and my developing focus is **AI4M/S, scientific computing and research automation**.
-
-I use programming, statistics, and AI-assisted development to solve experimental and engineering problems. I am actively strengthening independent Python development, machine learning, and materials informatics skills.
-
-Current direction:
-
-**scientific question → literature & physical mechanism → hypothesis → materials design & synthesis → characterization → curated data & theoretical priors → model / BO → scientist review → next experiment → engineering validation**
-
----
-
-*Y. Peng · AI4M/S · Materials R&D · Scientific Computing · Data-Driven Experimentation*
+| 方向 | 可以演示的工作 |
+| --- | --- |
+| 膜与气体分离 | 用混合气示例核对气相色谱组成、透过速率和分离因子。 [打开膜分离工作台](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/membrane-gas-support/) |
+| 应用与技术支持 | 核对测试条件和规格，记录异常原因及验证步骤，生成可追溯报告。 [打开质量工作台](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/technical-support/) |
+| 碳载体与孔结构 | 复算 BET 比表面积，查看孔径分布和 N 1s 拟合结果。 [多孔碳项目](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering) |
+| XRD 表征 | 转换衍射文件，估算晶粒尺寸，评估 PtCo 合金的 L1₀ 有序度。 [打开 XRD 工具箱](https://andypeng09.github.io/xrd-toolkit/) |
+| 科研资料与实验设计 | 整理电催化文献，把机理假设写成有对照的实验，管理文献来源。 [文献检索](https://github.com/ANDYPENG09/catalyst-search-skill) · [催化剂设计](https://github.com/ANDYPENG09/catalyst-design-skill) · [Zotero 同步](https://github.com/ANDYPENG09/zotero-ima-sync) |
