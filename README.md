@@ -10,6 +10,10 @@ I develop electrocatalysts for PEM fuel cells and water electrolysis, and I have
 
 Load the example cyclic voltammogram (CV) and change the baseline or integration limits. You can see how the hydrogen-desorption charge affects the calculated electrochemically active surface area (ECSA). For oxygen reduction, the workbench also handles nitrogen-background correction, mass activity and multi-sample comparisons. It runs locally in a browser. [Open the workbench](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/) · [Calculation methods](https://github.com/ANDYPENG09/PEMFC-Electrocatalyst-Activity-Analyzer/blob/main/docs/methods-and-exports.md)
 
+### Porous carbon supports for fuel cells
+
+Compare BET area and pore-size distribution in a synthetic CO₂-etching example, trace each support by sample ID, and see how I would plan the subsequent Pt dispersion and MEA checks. [See the 60-second case](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering#60-second-case-co-etched-carbon-supports)
+
 ### Scientific literature and experiment planning
 
 My cloud research assistant uses AnythingLLM to retrieve papers and their test conditions. A separate Python Bayesian optimizer connects through MCP. In the recorded demo it uses **9 synthetic observations to recommend 3 candidate experiments**. I use the papers to interpret the candidates and experimental checks to evaluate them. [Walk through the demo](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md) · [Code and model](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst) · [IrOₓ batch-validation case](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/examples/irox_screening/README.md)
@@ -17,7 +21,7 @@ My cloud research assistant uses AnythingLLM to retrieve papers and their test c
 <details>
 <summary>Analysis and model details</summary>
 
-The electrochemistry tools include multi-speed Koutecký–Levich fitting and Autolab `.paax` data handling. The experiment planner uses a Matérn 5/2 Gaussian process and supports expected improvement, probability of improvement and upper confidence bound, with constraints and uncertainty estimates.
+The electrochemistry tools include multi-speed Koutecký–Levich fitting and Pine AfterMath `.paax` data handling. The experiment planner uses a Matérn 5/2 Gaussian process and supports expected improvement, probability of improvement and upper confidence bound, with constraints and uncertainty estimates.
 
 </details>
 
@@ -85,6 +89,10 @@ For example, before relating nitrogen treatment to catalyst activity, I check th
 
 打开内置 CV 示例，移动积分边界或调整基线，可以看到氢脱附电荷和铂的电化学活性面积（ECSA）随之变化。做氧还原反应（ORR）对比时，还可以扣除氮气背景、核对铂载量，再比较样品的质量活性。计算在浏览器本地完成。 [打开工作台](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/) · [查看计算方法](https://github.com/ANDYPENG09/PEMFC-Electrocatalyst-Activity-Analyzer/blob/main/docs/methods-and-exports.md)
 
+### 用 BET 和孔径分布比较燃料电池碳载体
+
+用一组 CO₂ 刻蚀合成示例比较处理前后的比表面积和孔径分布，按样品编号追溯，再说明下一步怎样验证铂分散和膜电极表现。 [看 60 秒案例](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering#60-second-case-co-etched-carbon-supports)
+
 ### 用云端科研助手核对文献、选择下一轮实验
 
 我用 AnythingLLM 搭了个人文献知识库。比如比较两种 IrO₂ 催化剂，可以先查论文里的电解液、参比电极和测试电流密度，再回到引文核对。另一个 Python 工具通过 MCP 调用贝叶斯优化器。公开演示中，**9 条合成观测生成了 3 个待验证实验**。论文用于解释推荐结果，候选方案还要回到实验中检验。 [看演示截图和过程](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md) · [查看模型与代码](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst) · [IrOₓ 按合成批次验证的案例](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/examples/irox_screening/README.md)
@@ -92,7 +100,7 @@ For example, before relating nitrogen treatment to catalyst activity, I check th
 <details>
 <summary>测试与建模方法</summary>
 
-电化学工具可处理 Autolab `.paax` 数据，也支持多转速 Koutecký–Levich 拟合。实验规划器采用 Matérn 5/2 高斯过程，可以结合候选方案的预期改善、约束和不确定性选下一组实验。
+电化学工具可处理 Pine AfterMath `.paax` 数据，也支持多转速 Koutecký–Levich 拟合。实验规划器采用 Matérn 5/2 高斯过程，可以结合候选方案的预期改善、约束和不确定性选下一组实验。
 
 </details>
 
