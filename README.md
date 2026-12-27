@@ -39,6 +39,10 @@ flowchart LR
 | Can I compare performance? | [Compare CV and background-corrected ORR](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/#workbench) by sample ID. For [mixed-gas membranes](https://github.com/ANDYPENG09/membrane-gas-separation-support), check GC composition and pressure before comparing permeance. [Two incomplete literature runs](https://github.com/ANDYPENG09/membrane-gas-separation-support/blob/main/examples/literature-cases.md) show when to stop. |
 | Which experiment comes next? | [Validate by synthesis batch](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/examples/irox_screening/README.md) and review uncertainty in the [Bayesian planner](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst). The [recorded AnythingLLM + MCP demo](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md) uses 9 synthetic observations to propose 3 tests. |
 
+### Materials R&D Agent Skills
+
+[Materials R&D Engineering Skills](https://github.com/ANDYPENG09/materials-rd-engineering-skills) adds four stand-alone, prompt-based decisions to the calculation tools: [choose the next experiment](https://github.com/ANDYPENG09/materials-rd-engineering-skills/tree/main/skills/materials-next-experiment), [reconcile characterization reports](https://github.com/ANDYPENG09/materials-rd-engineering-skills/tree/main/skills/materials-characterization-review), [assess lab-to-pilot transfer](https://github.com/ANDYPENG09/materials-rd-engineering-skills/tree/main/skills/materials-pilot-transfer), and [evaluate independent batch evidence](https://github.com/ANDYPENG09/materials-rd-engineering-skills/tree/main/skills/materials-batch-evidence). Each includes an illustrative case and a reusable decision workflow.
+
 ### Supporting tools
 
 [Quality and troubleshooting workbench](https://andypeng09.github.io/PEMFC-Electrocatalyst-Activity-Analyzer/technical-support/) · [Zotero sync](https://github.com/ANDYPENG09/zotero-ima-sync)
@@ -75,6 +79,10 @@ The analyzer supports Pine AfterMath `.paax` and multi-speed Koutecký–Levich 
 | 下一轮做哪组？ | [按合成批次验证模型](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/examples/irox_screening/README.md)，再看[贝叶斯优化](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst)给出的候选与不确定性。[文献检索与优化演示](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/demo/PORTFOLIO.md)用 9 条模拟观测提出 3 组待验证实验。 |
 
 **实验室工艺数据。** [九组公开 CO₂ 活化实验](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/blob/main/examples/co2_activation/README.md)可同时比较比表面积与烧失率。**工艺与生产数据。** [活化记录模板](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/blob/main/data/templates/activation_runs.csv)已列出气体流量、温度、保温时间和进出料干重。后续软件集成将进一步支持不同规模的配对批次、收率及批间波动比较。
+
+### 材料研发 Agent Skills
+
+[材料研发与工程验证技能集](https://github.com/ANDYPENG09/materials-rd-engineering-skills)：从[选择下一组实验](https://github.com/ANDYPENG09/materials-rd-engineering-skills/tree/main/skills/materials-next-experiment)、[多方法表征互证](https://github.com/ANDYPENG09/materials-rd-engineering-skills/tree/main/skills/materials-characterization-review)到[小试、中试工艺转移](https://github.com/ANDYPENG09/materials-rd-engineering-skills/tree/main/skills/materials-pilot-transfer)和[独立批次稳定性评价](https://github.com/ANDYPENG09/materials-rd-engineering-skills/tree/main/skills/materials-batch-evidence)。四个方法可独立使用，与计算工具互补。
 
 ### 辅助工具
 
