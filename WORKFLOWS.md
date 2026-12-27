@@ -1,8 +1,8 @@
-# Reproduce three materials R&D workflows
+# Reproduce four materials R&D workflows
 
 [Profile](https://github.com/ANDYPENG09/ANDYPENG09) · [中文说明](#中文说明)
 
-These examples answer different questions. The first two replay published measurements. The third tests a browser export with synthetic curves. Each uses its own identifiers.
+These examples answer different questions. The first two replay published measurements. The third tests a browser export with synthetic curves. The fourth follows pilot-coated battery electrodes into half-cell measurements. Each uses its own identifiers.
 
 For the commands below, place the [planner](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst), [literature search](https://github.com/ANDYPENG09/catalyst-search-skill) and [carbon project](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering) in sibling directories. Start in `bayesian-optimization-electrocatalyst` with a Python environment and run `python -m pip install -r requirements.txt`. The examples run locally without an agent or API key.
 
@@ -51,12 +51,25 @@ Expect two rows with unique `sample_id`, `evidence_type=synthetic` and preserved
 | `ma_0_9V_A_mg` | A/mg Pt at 0.9 V vs RHE. Check background correction and the diffusion plateau. |
 | `sa_0_9V_mA_cm2_Pt` | mA/cm² Pt. When both inputs are valid, compare with `100 × mass activity / ECSA`. The [published unit check](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/blob/main/docs/electrochemistry.md#published-orr-unit-check) uses separate Pt/C samples. |
 
-For a future measured campaign, keep the [support → catalyst → electrode lineage](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/blob/main/docs/data-lineage.md). Bind each analysis ID to its test run and protocol. Summarize repeated scans before fitting, keep independent preparations distinct and hold out whole batches. Record a selected proposal as pending until a new experiment supplies a result.
+For a future measured campaign, use the [measured ORR run importer](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/measured-runs.md) to enforce reviewed batch–electrode–run ownership, units and accepted QC, and keep the [support → catalyst → electrode lineage](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/blob/main/docs/data-lineage.md). Bind each analysis ID to its test run and protocol. Summarize repeated scans before fitting, keep independent preparations distinct and hold out whole batches. Record a selected proposal as pending until a new experiment supplies a result.
+
+## 4. Which calendering condition merits a repeat?
+
+[Warwick NMC622 manufacturing data (CC0 1.0)](https://doi.org/10.17632/wwhm2frfmy.1) · [Reproducible case and source trace](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/tree/main/examples/nmc622_calendering)
+
+```bash
+python examples/nmc622_calendering/compare.py
+```
+
+Nine high-loading settings link to 27 distinct electrode discs and half-cells. At 120 °C, the medium density setting gave 33.21% mean disc porosity and 68.25 mAh/g at 5C, compared with 29.27% and 59.95 mAh/g for the dense setting. The medium target led all three retrospective temperature/date-block comparisons.
+
+**Next test.** Repeat medium and dense on independent coating batches, retaining process settings, disc properties, crack inspection and paired discharge measurements. The source reports cracks and does not provide per-cell acceptance or independent batch IDs. This is a descriptive battery manufacturing case, not additional ORR training data.
 
 ## 中文说明
 
-把三个仓库并排放置，在优化器根目录安装依赖，按上面对应的小节运行。前两条路线是独立的公开实验，第三条使用模拟曲线。
+把三个仓库并排放置，在优化器根目录安装依赖，按上面对应的小节运行。前两条路线是独立的公开实验，第三条使用模拟曲线，第四条是独立的锂电制造实测案例。
 
 1. **退火与活性。** 用 DOI 和条件编号核对 [Pt/PtNi 文献数据](https://github.com/ANDYPENG09/catalyst-search-skill/blob/main/examples/ptni-annealing.md)。只用材料和温度拟合 ECSA。比较 250 °C 的留出结果时，再查看 TEM 直径、晶格参数与比活性。条件编号不能代替批次或电极编号。
 2. **工艺与收率。** [竹炭活化案例](https://github.com/ANDYPENG09/ai4ms-porous-carbon-engineering/blob/main/examples/co2_activation/README.md)按 DOI 和表中序号回查。把模型选出的温度、时间与留出表逐项对照。50% 是示例设定的烧失率上限，分母为活化前的炭重。放大验证还要记录装料量、床层温度和气体流量基准。
 3. **分析与质控。** 用干净的浏览器环境点击一次「载入双样品示例」，下载 `results.csv` 和 `analysis.json`。运行第 3 节命令，检查编号、单位与质控是否保留。两条模拟记录只验证接口。真实实验要保留载体、催化剂、电极和测试记录的对应关系。下一轮候选经实验验证后，再把新结果纳入分析。
+4. **生产与性能。** [NMC622 辊压案例](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/tree/main/examples/nmc622_calendering)对应9组工艺条件和27个电极片/半电池，将辊压设置、孔隙率、倍率容量连起来。三组回顾性温度区组比较均支持优先复测中等密度。独立批次仍需实验验证，不混入催化剂数据。真实 ORR 实验另有[批次、样品与测试编号校验接口](https://github.com/ANDYPENG09/bayesian-optimization-electrocatalyst/blob/main/docs/measured-runs.md)。
